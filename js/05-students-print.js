@@ -239,7 +239,7 @@ function msgNext(){const id=mctx.ids.find(i=>mctx.sel[i]&&!mctx.done[i]);if(!id)
 /* ---- admit card / id card ---- */
 function schFields(list){return list.map(f=>`<label class="lb">${f[1]}</label><input id="sc_${f[0]}" value="${esc(Store.school[f[0]])}" oninput="schUp()">`).join("")}
 function schUp(){["name","nameEn","addr","phone","est","year","director","founder"].forEach(k=>{const e=$("sc_"+k);if(e)Store.school[k]=e.value});save();pvUp()}
-function pvUp(){const p=$("pv");if(!p)return;const k=cardCtx.kind;p.innerHTML=k=="id"?idHtml(sOf(cardCtx.id)):k=="rc"?rcPv(sOf(cardCtx.id),rcPapers()):k=="sh"?shHtml(shData()):admitHtml(sOf(cardCtx.id),exGroup(cardCtx.eid))}
+function pvUp(){const p=$("pv");if(!p)return;const k=cardCtx.kind;p.innerHTML=k=="id"?idHtml(sOf(cardCtx.id)):k=="rc"?rcHtml(sOf(cardCtx.id),rcPapers()):k=="sh"?shHtml(shData()):admitHtml(sOf(cardCtx.id),exGroup(cardCtx.eid))}
 function exUp(){Store.exg=Store.exg||{};Store.exg[cardCtx.eid]={center:$("ex_c").value,start:$("ex_s").value,end:$("ex_e").value};save();pvUp()}
 function cardLogo(){photoCb=u=>{const x=safeImageSrc(u);if(!x)return alert("শুধু বৈধ image ফাইল ব্যবহার করুন");Store.school.logo=x;save();cardRedraw()};pickPhoto()}
 function cardRedraw(){const k=cardCtx.kind;if(k=="id")drawId();else if(k=="rc")drawRc();else if(k=="sh")drawSh();else drawAdmit()}
@@ -335,7 +335,7 @@ let draft={},step=1,editId=null;
 function stuForm(id){if(!allow("students"))return;editId=id||null;const s=Store.students.find(x=>x.id==id);draft=s?{...s}:{type:"অনাবাসিক",status:"সক্রিয়",division:DIVS[0],admDate:today(),fees:{}};step=1;drawStu()}
 function grab(){
  const g=id=>{const e=$(id);return e?e.value.trim():undefined};
- if(step==1)["name","nameEn","cls","branch","division","roll","gender","dob","admDate","guardian","father","mother","sno","phone","email","status","addr","pass","monthlyFee","boardFee","blood"].forEach(k=>{const v=g("s_"+k);if(v!==undefined)draft[k]=v});
+ if(step==1)["name","nameEn","cls","branch","division","roll","gender","dob","admDate","guardian","phone","email","status","addr","pass","monthlyFee","boardFee","blood"].forEach(k=>{const v=g("s_"+k);if(v!==undefined)draft[k]=v});
  else{draft.fees=draft.fees||{};FEES.forEach(f=>{const v=g("f_"+f[0]);if(v!==undefined)draft.fees[f[0]]=v})}
 }
 function setType(t){grab();draft.type=t;drawStu()}
@@ -366,9 +366,6 @@ function drawStu(){
   ${fld("জন্ম তারিখ","dob","","date")}
   ${fld("ভর্তির তারিখ","admDate","","date")}
   ${fld("অভিভাবকের নাম","guardian")}
-  ${fld("পিতার নাম (রিপোর্ট কার্ডে আসবে)","father")}
-  ${fld("মাতার নাম","mother")}
-  ${fld("শিক্ষার্থী আইডি","sno")}
   ${fld("অভিভাবকের মোবাইল","phone","","tel")}
   ${fld("অভিভাবকের ইমেইল","email","example@gmail.com","email")}
   ${sel("অবস্থা","status",["সক্রিয়","নিষ্ক্রিয়"])}
