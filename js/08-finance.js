@@ -746,7 +746,7 @@ function nsAll(on){nsM.sel=on?Object.fromEntries(nsM.ids.map(i=>[i,1])):{};nsDra
 function nsWA(){if(!nsM.txt.trim()){alert("বার্তা লিখুন");return}const id=nsM.ids.find(i=>nsM.sel[i]&&!nsM.done[i]);if(!id){alert("নির্বাচিত সবাইকে পাঠানো হয়েছে");return}nsM.done[id]=1;const x=pOf(id);sendTo(x,"wa",fillT(nsM.txt,x),"নোটিশ");setTimeout(nsDraw,400)}
 function nsSMS(){const t=nsM.txt.replace(/\{[^}]+\}/g,"").trim();if(!t){alert("বার্তা লিখুন");return}const xs=nsM.ids.filter(i=>nsM.sel[i]).map(pOf).filter(Boolean);if(!xs.length){alert("কাউকে নির্বাচন করা হয়নি");return}
  xs.forEach(x=>Store.smslog.unshift({t:Date.now(),sid:x.id,ch:"sms",tx:smsTx(t),ty:"নোটিশ"}));Store.smslog=Store.smslog.slice(0,SMS_KEEP);save();location.href="sms:"+xs.map(x=>x.phone).join(",")+"?body="+encodeURIComponent(t)}
-const APP_VER="v2.5.0",DEV_MAIL="tofsirahmedparvez@gmail.com",DEV_PH="01918427848",GH_URL="https://github.com/smarteduoffline/Offline-Education-Management",APP_URL="https://smarteduoffline.github.io/Offline-Education-Management/";
+const APP_VER=appVerLabel(),DEV_MAIL="tofsirahmedparvez@gmail.com",DEV_PH="01918427848",GH_URL="https://github.com/smarteduoffline/Offline-Education-Management",APP_URL="https://smarteduoffline.github.io/Offline-Education-Management/";
 const HTABS=[["ha","এপ সম্পর্কে"],["hg","ইউজার গাইডলাইন"],["hf","ফিডব্যাক"]];
 const GCATS=["পরিচিতি","ড্যাশবোর্ড","শিক্ষার্থী","উপস্থিতি","ফি","ফাইন্যান্স","পরীক্ষা","লাইব্রেরি","মাদ্রাসা","অন্যান্য"];
 const FBT=["মতামত","সমস্যা/বাগ","পরামর্শ","অন্যান্য"];
