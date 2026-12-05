@@ -40,6 +40,10 @@ jobs:
           cp -r css www/
           cp -r js www/
 
+          # অ্যাপের "এপটি সম্পর্কে" পেজে বিল্ড নম্বর নিজে থেকে বসে (প্রতি বিল্ডে বাড়ে)
+          sed -i "s/APP_BUILD=\"[^\"]*\"/APP_BUILD=\"${GITHUB_RUN_NUMBER}\"/" www/js/00-version.js
+          grep -q "APP_BUILD=\"${GITHUB_RUN_NUMBER}\"" www/js/00-version.js
+
           cp icon-192.png www/
           cp icon-512.png www/
           cp icon-maskable-192.png www/
