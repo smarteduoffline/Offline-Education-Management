@@ -312,3 +312,19 @@ input[type="date"][data-df]::-webkit-datetime-edit,input[type="date"][data-df]::
 .hero .lg{width:46px;height:46px;font-size:22px;margin-left:-6px}
 .hero h1{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.3;word-break:break-word}
 .hmenu{top:10px;right:6px;width:40px;height:40px;border-radius:12px}
+
+/* হোম কার্ডে হালকা রঙ: বাঁ পাশে রঙিন রেখা, হালকা গ্রেডিয়েন্ট, শিরোনামে রঙ — দিন/রাত দুই মোডেই */
+.card.hc{--hc:#d97706;--hcb:rgba(245,158,11,.16);border-left:4px solid var(--hc);background:linear-gradient(135deg,var(--hcb),transparent 72%),var(--card)}
+.card.hc .ch h2,.card.hc>b:first-child{color:var(--hc)}
+.card.hc-a{--hc:#d97706;--hcb:rgba(245,158,11,.17)}
+.card.hc-b{--hc:#2563eb;--hcb:rgba(59,130,246,.15)}
+.card.hc-r{--hc:#e11d48;--hcb:rgba(244,63,94,.13)}
+.card.hc-v{--hc:#7c3aed;--hcb:rgba(139,92,246,.14)}
+.card.hc-t{--hc:#0d9488;--hcb:rgba(20,184,166,.15)}
+.card.hc-g{--hc:#16a34a;--hcb:rgba(34,197,94,.15)}
+:root[data-theme="dark"] .card.hc-a{--hc:#fbbf24;--hcb:rgba(251,191,36,.14)}
+:root[data-theme="dark"] .card.hc-b{--hc:#60a5fa;--hcb:rgba(96,165,250,.15)}
+:root[data-theme="dark"] .card.hc-r{--hc:#fb7185;--hcb:rgba(251,113,133,.14)}
+:root[data-theme="dark"] .card.hc-v{--hc:#a78bfa;--hcb:rgba(167,139,250,.15)}
+:root[data-theme="dark"] .card.hc-t{--hc:#2dd4bf;--hcb:rgba(45,212,191,.13)}
+:root[data-theme="dark"] .card.hc-g{--hc:#4ade80;--hcb:rgba(74,222,128,.13)}
